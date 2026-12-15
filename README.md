@@ -1,28 +1,12 @@
-<h1 align="center">
-  <img src="https://static.windscribe.com/v2/img/WS-Logo-white@2x.png" width="200px" alt="Windscribe" />
-  <br>
-  nixpkgs-windscribe
-</h1>
+# nixpkgs-windscribe
 
-<p align="center"><em>The Windscribe VPN client, packaged for NixOS. Unofficial.</em></p>
+Install Windscribe on NixOS with the Qt desktop client or the headless engine. This unofficial package repacks Windscribe’s Debian build. Select the client with `services.windscribe.variant`.
 
-<p align="center">
-  <img alt="packaged" src="https://img.shields.io/badge/windscribe-2.24.13-blueviolet" />
-  <img alt="protocols" src="https://img.shields.io/badge/protocols-WireGuard%20%7C%20UDP%20%7C%20TCP%20%7C%20Stealth%20%7C%20WSTunnel-brightgreen" />
-  <img alt="license" src="https://img.shields.io/badge/packaging-MIT-blue" />
-</p>
+![The NixOS module selects the desktop client or the headless engine from the variant option](docs/demo.webp)
 
----
+The package supports WireGuard, OpenVPN over UDP and TCP, Stealth and WSTunnel, plus the kill switch, DNS leak protection and Connected DNS.
 
-Every connection mode works: WireGuard, OpenVPN over UDP and TCP, Stealth and
-WSTunnel. So do the kill switch, DNS leak protection and Connected DNS. The
-package ships both the Qt desktop client and a headless build for servers.
-
-This is a repack of upstream's own Debian build rather than a source build.
-Upstream's build system downloads a prebuilt `libwsnet.so`, so compiling from
-source still lands a vendored binary while costing a full Qt and
-OpenSSL-with-ECH toolchain. Since 2.2x upstream links Qt statically, which
-means the repack needs no Qt at all.
+Upstream’s build uses a prebuilt `libwsnet.so` and statically links Qt in the 2.2x series. Repacking avoids rebuilding Qt and OpenSSL with ECH.
 
 ## Install
 

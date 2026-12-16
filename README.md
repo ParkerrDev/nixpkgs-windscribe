@@ -1,14 +1,13 @@
 # nixpkgs-windscribe
 
-Install Windscribe on NixOS with the Qt desktop client or the headless engine. This unofficial package repacks Windscribe’s Debian build. Select the client with `services.windscribe.variant`.
-
-![The NixOS module selects the desktop client or the headless engine from the variant option](docs/demo.webp)
+An unofficial Windscribe package for NixOS with a Qt client and a headless engine.
 
 The package supports WireGuard, OpenVPN over UDP and TCP, Stealth and WSTunnel, plus the kill switch, DNS leak protection and Connected DNS.
 
 Upstream’s build uses a prebuilt `libwsnet.so` and statically links Qt in the 2.2x series. Repacking avoids rebuilding Qt and OpenSSL with ECH.
 
-## Install
+<details>
+<summary><a name="install"></a><b>Install</b></summary>
 
 Add the flake and turn the module on.
 
@@ -61,7 +60,10 @@ Without flakes:
 }
 ```
 
-## Options
+</details>
+
+<details>
+<summary><a name="options"></a><b>Options</b></summary>
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
@@ -76,7 +78,10 @@ installs. It cannot replace the NixOS module: the helper daemon, the setgid
 wrapper and the `windscribe` system user are privileged and have to be declared
 system-wide.
 
-## Protocols
+</details>
+
+<details>
+<summary><a name="protocols"></a><b>Protocols</b></summary>
 
 | Mode | Backed by | Verified |
 |---|---|---|
@@ -94,7 +99,10 @@ Connected DNS works too, through the bundled `ctrld`. Split tunnelling does
 **not**: it needs the cgroup v1 `net_cls` controller, which modern NixOS does
 not mount.
 
-## What makes this non-trivial
+</details>
+
+<details>
+<summary><a name="what-makes-this-non-trivial"></a><b>What makes this non-trivial</b></summary>
 
 Upstream's Linux build assumes a filesystem hierarchy NixOS does not have, in
 four separate places. Each is dealt with explicitly, and each is covered by an
@@ -133,7 +141,10 @@ which takes Stealth and WSTunnel down with it, so the module declares the user;
 and `install-update` shells out to apt, dnf, pacman or zypper through `pkexec`,
 so it is replaced with a script that tells you to bump the flake.
 
-## Updating
+</details>
+
+<details>
+<summary><a name="updating"></a><b>Updating</b></summary>
 
 ```bash
 ./pkgs/windscribe/update.sh          # or: ./pkgs/windscribe/update.sh 2.25.0
@@ -147,7 +158,10 @@ rather than trusting the table in the release notes.
 Do not use the in-app update button. It is wired to a script that refuses,
 because on NixOS there is no package manager for it to call.
 
-## Tests
+</details>
+
+<details>
+<summary><a name="tests"></a><b>Tests</b></summary>
 
 `nix flake check` builds both variants and runs two NixOS VM tests that assert
 the helper's PATH was rewritten, `/opt/windscribe` resolves to itself inside the
@@ -155,11 +169,17 @@ helper's namespace, every protocol binary runs, the helper socket is group-gated
 a plain user reaches it only through the setgid wrapper, and the engine comes up
 and talks to the helper. The VM tests need KVM.
 
-## Troubleshooting
+</details>
+
+<details>
+<summary><a name="troubleshooting"></a><b>Troubleshooting</b></summary>
 
 See [docs/troubleshooting.md](docs/troubleshooting.md).
 
-## Credits
+</details>
+
+<details>
+<summary><a name="credits"></a><b>Credits</b></summary>
 
 [Windscribe](https://github.com/Windscribe/Desktop-App) for the client.
 Earlier NixOS attempts by [adrianmgg](https://github.com/adrianmgg),
@@ -169,3 +189,5 @@ Earlier NixOS attempts by [adrianmgg](https://github.com/adrianmgg),
 setgid and bind-mount problems before this repackaging.
 
 Contributions welcome.
+
+</details>
